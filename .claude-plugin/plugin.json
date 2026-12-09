@@ -1,0 +1,7 @@
+{
+  "name": "cinematic-scroll",
+  "description": "Teach an agent to build scroll- and camera-driven creative sites: reversible scrubbed effects, hold, hover, click, camera transitions, imagery, video, SFX and music.",
+  "version": "0.1.0",
+  "author": { "name": "rubykachu" },
+  "license": "MIT"
+}

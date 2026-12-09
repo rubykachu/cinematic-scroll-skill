@@ -1,0 +1,11 @@
+{
+  "name": "cinematic-scroll-skill",
+  "owner": { "name": "rubykachu" },
+  "plugins": [
+    {
+      "name": "cinematic-scroll",
+      "source": "./",
+      "description": "Teach an agent to build scroll- and camera-driven creative sites: reversible scrubbed effects, hold, hover, click, camera transitions, imagery, video, SFX and music."
+    }
+  ]
+}

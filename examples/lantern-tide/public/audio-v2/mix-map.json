@@ -1,0 +1,235 @@
+{
+  "tempoBpm": 96,
+  "loopSeconds": 20,
+  "barSeconds": 2.5,
+  "quantize": "stems and beds change gain over crossfadeMs at a section boundary; the melody stem entering after the first click waits for the next bar line",
+  "sections": {
+    "hero": {
+      "music": {
+        "pad": 0.3,
+        "shimmer": 0.8
+      },
+      "ambient": {
+        "sea": 0.5,
+        "wind": 0.05,
+        "drone": 0.7,
+        "bubbles": 0.3
+      },
+      "note": "melody joins one bar after the first click",
+      "bed": {
+        "file": "beds/bed-hero",
+        "gain": 0.25
+      }
+    },
+    "run": {
+      "music": {
+        "arp": 0.85,
+        "bass": 0.5,
+        "melody": 0.55,
+        "pad": 0.0
+      },
+      "ambient": {
+        "sea": 0.2,
+        "wind": 0.5,
+        "drone": 0.0,
+        "bubbles": 0.0
+      },
+      "bed": {
+        "file": "beds/bed-run",
+        "gain": 0.5
+      }
+    },
+    "shatter": {
+      "music": {
+        "bass": 0.7,
+        "perc": 0.5,
+        "arp": 0.4,
+        "pad": 0.1
+      },
+      "ambient": {
+        "sea": 0.05,
+        "wind": 0.55,
+        "drone": 0.4,
+        "bubbles": 0.0
+      },
+      "note": "melody drops out: tension",
+      "bed": {
+        "file": "beds/bed-shatter",
+        "gain": 0.4
+      }
+    },
+    "moon": {
+      "music": {
+        "pad": 0.7,
+        "melody": 0.5,
+        "bass": 0.15
+      },
+      "holdAdds": {
+        "perc": {
+          "from": -0.23,
+          "slope": 1.3
+        },
+        "arp": {
+          "from": 0.0,
+          "slope": 0.6
+        }
+      },
+      "ambient": {
+        "sea": 0.05,
+        "wind": 0.1,
+        "drone": 0.5,
+        "bubbles": 0.2
+      },
+      "note": "perc rises with hold progress, clamp(-0.23 + 1.3 * progress, 0, 1) x 0.5; stays phase-locked by starting every stem on the same clock",
+      "bed": {
+        "file": "beds/bed-moon",
+        "gain": 0.3
+      }
+    },
+    "gate": {
+      "music": {
+        "shimmer": 0.9,
+        "melody": 0.4,
+        "pad": 0.1,
+        "perc": 0.15
+      },
+      "ambient": {
+        "sea": 0.1,
+        "wind": 0.0,
+        "drone": 0.05,
+        "bubbles": 0.6
+      },
+      "bed": {
+        "file": "beds/bed-gate",
+        "gain": 0.35
+      }
+    }
+  },
+  "sfxGroups": {
+    "hover": {
+      "files": [
+        "sfx/hover-1",
+        "sfx/hover-2",
+        "sfx/hover-3",
+        "sfx/hover-4"
+      ],
+      "rule": "random, never the same file twice in a row, playbackRate 0.95..1.08"
+    },
+    "click": {
+      "files": [
+        "sfx/click-1",
+        "sfx/click-2",
+        "sfx/click-3"
+      ],
+      "rule": "random without immediate repeat"
+    },
+    "emberReact": {
+      "files": [
+        "sfx/ember-react-1",
+        "sfx/ember-react-2",
+        "sfx/ember-react-3"
+      ],
+      "rule": "when the gaze target jumps more than 0.35 NDC within 200 ms; rate-limit 1.2 s"
+    },
+    "emberIdle": {
+      "files": [
+        "sfx/ember-idle-1",
+        "sfx/ember-idle-2",
+        "sfx/ember-idle-3"
+      ],
+      "rule": "every 6..11 s of calm, gain 0.25"
+    },
+    "sparkle": {
+      "files": [
+        "sfx/sparkle-1",
+        "sfx/sparkle-2",
+        "sfx/sparkle-3",
+        "sfx/sparkle-4",
+        "sfx/sparkle-5",
+        "sfx/sparkle-6",
+        "sfx/sparkle-7",
+        "sfx/sparkle-8"
+      ],
+      "rule": "one note per 240 px scrolled; index = round(7 * clamp(vs / 60)) so faster scroll climbs the scale; direction up plays descending (index mirrored 7 - i)"
+    },
+    "whoosh": {
+      "files": [
+        "sfx/whoosh-low-loop",
+        "sfx/whoosh-slow-loop",
+        "sfx/whoosh-fast-loop"
+      ],
+      "rule": "three always-running loops, gains from crossfade over vs: low 1-k, slow bell shape peaking at k=0.35, fast k (k = clamp(vs / 60))"
+    },
+    "foxTouch": {
+      "files": [
+        "sfx/fox-touch-1",
+        "sfx/fox-touch-2",
+        "sfx/fox-touch-3",
+        "sfx/fox-touch-4"
+      ],
+      "rule": "random, never the same file twice in a row, playbackRate 0.95..1.08; one per entry of the pointer onto the hero animal, rate-limited to 0.7 s; recorded bell chimes (CC0, see CREDITS.md)"
+    }
+  },
+  "oneShots": [
+    "sfx/enter",
+    "sfx/hold-charge",
+    "sfx/ignite",
+    "sfx/release",
+    "sfx/whiteout",
+    "sfx/ember-startle"
+  ],
+  "crossfadeMs": 500,
+  "beds": {
+    "note": "each section bed has its own tempo and loop length; they are sparse and low so they add motion without clashing with the 96 bpm hook stems",
+    "tempoBpm": {
+      "hero": 89,
+      "run": 68,
+      "shatter": 146,
+      "moon": 73,
+      "gate": 122
+    },
+    "loopSeconds": {
+      "hero": 21.6,
+      "run": 14.1,
+      "shatter": 13.2,
+      "moon": 19.7,
+      "gate": 15.7
+    }
+  },
+  "holdSet": {
+    "in": "sfx/hold-in",
+    "loop": "sfx/hold-loop",
+    "out": "sfx/hold-out",
+    "rule": "in on press after the 150 ms threshold, loop while held (loops until release), out on release; loop gain 0.4 x holdProgress curve, out fades the loop over 150 ms"
+  },
+  "menu": {
+    "lowpassHz": 300,
+    "gain": 0.5,
+    "ms": 500,
+    "closeLowpassHz": 18000,
+    "cursorSweep": {
+      "speedPxPerS": [
+        100,
+        2000
+      ],
+      "cutoffHz": [
+        100,
+        3000
+      ],
+      "resetMs": 500
+    },
+    "rule": "on open: music bus low-pass to 300 Hz and gain 0.5 over 500 ms; while open cursor speed sweeps the cutoff; on close restore 18 kHz over 500 ms"
+  },
+  "reverbBus": {
+    "impulseResponse": "sfx/ir-room",
+    "wet": 0.25,
+    "appliesTo": [
+      "hover",
+      "click",
+      "emberReact",
+      "sparkle",
+      "foxTouch"
+    ],
+    "note": "files are already printed with a short tail; the ConvolverNode adds depth at runtime"
+  }
+}

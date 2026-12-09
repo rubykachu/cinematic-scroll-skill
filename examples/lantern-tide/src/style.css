@@ -1,0 +1,118 @@
+:root {
+  --night: #05070d;
+  --teal: #0f2a33;
+  --amber: #ffb347;
+  --whiteout: #fffaf0;
+  --dawn: #f6c9a8;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--night); color: var(--dawn); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+body.hover-capable { cursor: none; }
+body.hover-capable button, body.hover-capable a { cursor: none; }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#scroll-spacer { position: relative; width: 1px; pointer-events: none; }
+
+#whiteout { position: fixed; inset: 0; background: var(--whiteout); opacity: 0; pointer-events: none; z-index: 20; }
+
+.hud { position: fixed; top: 24px; right: 28px; z-index: 55; }
+.sound {
+  display: flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--dawn);
+  font: 11px/1 var(--mono); letter-spacing: .24em; padding: 8px;
+}
+.bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 14px; }
+.bars i { width: 2px; background: var(--amber); height: 100%; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }
+.bars i:nth-child(2) { animation-delay: .2s; } .bars i:nth-child(3) { animation-delay: .4s; }
+.sound[aria-pressed="true"] .bars i { animation: none; transform: scaleY(.15); opacity: .5; }
+@keyframes bar { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.chapter { position: fixed; left: 28px; bottom: 26px; z-index: 30; font: 11px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; opacity: .75; }
+
+.headlines { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: grid; place-items: center; }
+.headline {
+  grid-area: 1 / 1; margin: 0; font-weight: 400; font-size: clamp(48px, 9vw, 150px);
+  letter-spacing: -.03em; line-height: .95; text-align: center; opacity: 0; will-change: transform, opacity;
+  text-shadow: 0 2px 40px rgba(5, 7, 13, .7);
+}
+.headline .word { display: inline-block; margin: 0 .12em; will-change: transform, opacity; }
+
+.dawn-actions { position: fixed; z-index: 30; left: 50%; bottom: 12vh; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 22px; }
+.pill {
+  background: rgba(5, 7, 13, .35); color: var(--dawn); border: 1px solid rgba(246, 201, 168, .6); border-radius: 999px;
+  padding: 14px 32px; font: 12px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; backdrop-filter: blur(6px);
+}
+.link { background: none; border: 0; color: var(--dawn); font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; padding: 8px; }
+
+.menu {
+  position: fixed; inset: 0; z-index: 40; background: var(--night); color: var(--dawn);
+  clip-path: circle(0% at 50% 50%); visibility: hidden; display: grid; place-items: center;
+}
+.menu ul { list-style: none; margin: 0; padding: 0; text-align: center; }
+.menu li { font-size: clamp(40px, 7vw, 100px); letter-spacing: -.02em; margin: .2em 0; }
+.menu a { color: inherit; text-decoration: none; display: inline-block; }
+.menu-close { position: absolute; top: 24px; left: 28px; }
+
+.gate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; align-content: center; gap: 28px; background: radial-gradient(ellipse at 50% 60%, rgba(5, 7, 13, .15), rgba(5, 7, 13, .75)); }
+.gate-title { margin: 0; font-size: clamp(40px, 6vw, 88px); letter-spacing: -.03em; }
+.gate-button {
+  position: relative; background: rgba(5, 7, 13, .35); color: var(--dawn); border: 1px solid var(--amber); border-radius: 999px;
+  padding: 18px 42px; font: 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; backdrop-filter: blur(6px);
+}
+.ripple { position: absolute; border: 1px solid var(--amber); border-radius: 50%; width: 0; height: 0; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); }
+
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 150px; height: 150px; margin: -75px 0 0 -75px; pointer-events: none; opacity: 0; will-change: transform; }
+.cursor svg { display: block; overflow: visible; scale: calc(0.78 + 0.28 * var(--hold, 0)); transition: scale .12s linear; }
+.cursor .disc { fill: rgba(4, 10, 18, calc(0.38 + 0.2 * var(--hold, 0))); stroke: none; }
+.cursor .ring { fill: none; stroke: rgba(234, 255, 249, .55); stroke-width: 1; transition: stroke .18s; }
+.cursor .ring.outer { stroke: rgba(234, 255, 249, .16); }
+.cursor .progress { fill: none; stroke: var(--amber); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--amber)); }
+.cursor.hovering .ring { stroke: var(--amber); }
+.cursor.lit .disc { fill: rgba(255, 150, 60, .35); }
+.cursor.lit .ring { stroke: var(--amber); }
+.cursor-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; text-align: center; font: 10px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #fff3d6; text-shadow: 0 0 5px #000, 0 0 2px #000; opacity: 0; transition: opacity .2s; }
+.cursor-label.on { opacity: 1; }
+@media (hover: none) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; } }
+
+/* Dawn is a light scene: switch type to the deep teal so it stays readable. */
+.headline[data-scene="dawn"] { color: var(--teal); text-shadow: 0 2px 30px rgba(255, 250, 240, .5); }
+.dawn-actions .pill { color: var(--teal); border-color: var(--teal); background: rgba(255, 250, 240, .35); }
+.dawn-actions .link { color: var(--teal); }
+
+.hero-copy { position: fixed; left: 0; right: 0; bottom: 7vh; z-index: 12; text-align: center; pointer-events: none; padding: 0 24px; }
+.hero-copy h1 { margin: 0 0 12px; font-weight: 400; font-size: clamp(34px, 4.6vw, 72px); letter-spacing: -.02em; line-height: 1; color: #eafff9; text-shadow: 0 0 40px rgba(60, 220, 200, .35); }
+.hero-copy p { margin: 0 auto 22px; max-width: 34em; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.5; color: rgba(214, 240, 236, .85); }
+.hero-hint { font: 11px/1 var(--mono); letter-spacing: .24em; opacity: .65; }
+
+/* Text glitch: two coloured copies of each hero line, offset and warped, visible only in a disc around the pointer. */
+.glitch { display: none; position: absolute; margin: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  -webkit-mask-image: radial-gradient(circle var(--gr, 0px) at var(--gx, -999px) var(--gy, -999px), #000 35%, transparent 100%);
+  mask-image: radial-gradient(circle var(--gr, 0px) at var(--gx, -999px) var(--gy, -999px), #000 35%, transparent 100%); }
+.glitch.glitch-r { color: #ff2a55; text-shadow: none; }   /* two classes: must outrank `.hero-copy h1`, whose 40px blurred shadow is costly to repaint every frame */
+.glitch.glitch-c { color: #1fe0ff; text-shadow: none; }
+
+/* Run scene: headline at the bottom left, and two paragraphs that scramble in while the subject is charged. */
+.run-copy { position: fixed; left: 5vw; bottom: 9vh; z-index: 12; pointer-events: none; opacity: 0; }
+.run-copy h1 { margin: 0 0 18px; font-weight: 400; font-size: clamp(30px, 3.6vw, 58px); letter-spacing: -.02em; line-height: 1.08; color: #eafff9; text-shadow: 0 0 40px rgba(60, 220, 200, .3); }
+.run-copy .hero-hint { display: none; }
+.hold-copy { position: fixed; left: 7vw; right: 7vw; top: 50%; z-index: 12; display: flex; justify-content: space-between; gap: 8vw; pointer-events: none; opacity: 0; transform: translateY(-50%); }
+.hold-copy p { margin: 0; width: 28vw; font-size: clamp(13px, 1.05vw, 17px); line-height: 1.6; color: #fff3d6; text-shadow: 0 0 14px rgba(0, 0, 0, .9); }
+.cursor.compact svg { scale: 0.4 !important; }   /* beats the inline scale that the hover tween writes */
+
+/* Cost bisecting (?off=warp,mask,blend): see perf.js */
+.off-warp .glitch { filter: none !important; }
+.off-mask .glitch { -webkit-mask-image: none !important; mask-image: none !important; }
+.off-blend .glitch { mix-blend-mode: normal !important; }
+
+.glitch.on { display: block; filter: url(#glitch-warp); will-change: transform, opacity; }
+
+.off-layer .glitch.on { display: none !important; }
+.run-copy, .hold-copy, .hero-copy { will-change: opacity; }
+/* Warm-up (ui.js `warm`): the hidden copy is painted faintly for a few frames so its layers exist before they are needed. */
+.warming .run-copy, .warming .hold-copy { opacity: .01 !important; }
